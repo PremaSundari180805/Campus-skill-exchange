@@ -1,0 +1,51 @@
+CREATE DATABASE IF NOT EXISTS campus_skill;
+USE campus_skill;
+
+CREATE TABLE IF NOT EXISTS users (
+  id INT PRIMARY KEY AUTO_INCREMENT,
+  name VARCHAR(100) NOT NULL,
+  dept VARCHAR(100) NOT NULL,
+  year INT NOT NULL,
+  email VARCHAR(120) NOT NULL UNIQUE,
+  password VARCHAR(120) NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS skills (
+  id INT PRIMARY KEY AUTO_INCREMENT,
+  user_id INT NOT NULL,
+  skill VARCHAR(120) NOT NULL,
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS requests (
+  id INT PRIMARY KEY AUTO_INCREMENT,
+  sender_id INT NOT NULL,
+  receiver_id INT NOT NULL,
+  skill VARCHAR(120) NOT NULL,
+  status VARCHAR(40) NOT NULL DEFAULT 'pending',
+  meeting_link VARCHAR(255),
+  learner_rating DECIMAL(3,2),
+  learner_review TEXT,
+  finished_at DATETIME,
+  FOREIGN KEY (sender_id) REFERENCES users(id) ON DELETE CASCADE,
+  FOREIGN KEY (receiver_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS meetings (
+  id INT PRIMARY KEY AUTO_INCREMENT,
+  user_a INT NOT NULL,
+  user_b INT NOT NULL,
+  skill VARCHAR(120) NOT NULL,
+  meeting_link VARCHAR(255) NOT NULL,
+  FOREIGN KEY (user_a) REFERENCES users(id) ON DELETE CASCADE,
+  FOREIGN KEY (user_b) REFERENCES users(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS messages (
+  id INT PRIMARY KEY AUTO_INCREMENT,
+  sender_id INT NOT NULL,
+  receiver_id INT NOT NULL,
+  message TEXT NOT NULL,
+  FOREIGN KEY (sender_id) REFERENCES users(id) ON DELETE CASCADE,
+  FOREIGN KEY (receiver_id) REFERENCES users(id) ON DELETE CASCADE
+);
